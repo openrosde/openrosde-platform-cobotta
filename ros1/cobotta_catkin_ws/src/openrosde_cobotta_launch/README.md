@@ -32,6 +32,9 @@ bash ./RUN-TMUX-SESSION.bash "${USER}" default-gazebo
 
 ## Real Robot
 
+> [!CAUTION]
+> The driver turns the motors on as soon as it starts, and MoveIt moves the arm that it finds, so keep a person by the emergency stop.
+
 The real robot wrappers in this package are:
 
 - `cobotta_bringup_default_realworld.launch`
@@ -74,3 +77,6 @@ roslaunch openrosde_launch flexbe_app_default.launch
 ```
 
 Load the `COBOTTA Example Behavior` behavior in the FlexBE App and press **Start**.
+
+> [!WARNING]
+> The behavior moves the arm as soon as it starts, so start it on the real robot only with a person standing by the arm.

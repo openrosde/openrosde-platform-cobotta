@@ -58,8 +58,12 @@ roslaunch openrosde_cobotta_launch cobotta_rviz_default.launch
 
 ## 🤖 Real Robot Operation
 
+> [!CAUTION]
+> The driver turns the motors on as soon as it starts, and MoveIt moves the arm that it finds, so keep a person by the emergency stop.
+
 > [!IMPORTANT]
 > The `denso_cobotta` kernel module must be loaded on the host machine before starting the driver.
+> It is the "COBOTTA driver for Linux" that the [Getting Started](https://densorobot.github.io/docs/denso_cobotta_ros/getting_started-melodic.html) page of DENSO asks for, and OpenRoSDE does not install it.
 > Perform the CALSET (calibration set) procedure as described in the official documentation before running the robot for the first time.
 > The real robot bringup uses `gripper_type:=parallel` by default.
 > The parallel gripper driver is started automatically.
@@ -103,7 +107,8 @@ roslaunch openrosde_launch flexbe_app_default.launch
 Load the `COBOTTA Example Behavior` behavior in the FlexBE App and press **Start**.
 
 > [!CAUTION]
-> The FlexBE example behavior is **experimental** and currently has known issues in the Gazebo simulation.
+> The behavior moves the arm as soon as it starts, so start it on the real robot only with a person standing by the arm.
+> It is **experimental** and currently has known issues in the Gazebo simulation.
 
 ## 📜 Third-Party Software and Licensing
 
