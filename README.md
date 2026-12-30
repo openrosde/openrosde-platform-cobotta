@@ -1,3 +1,9 @@
+<p align="center">
+  <a href="https://openrosde.org/">
+    <img src="https://raw.githubusercontent.com/openrosde/.github/main/profile/assets/robots/cobotta.svg" alt="Silhouette of the COBOTTA" width="192" height="192">
+  </a>
+</p>
+
 # OpenRoSDE Platform COBOTTA
 
 The Denso COBOTTA platforms of [OpenRoSDE](https://github.com/openrosde/openrosde), read "Open Robotic SDE", the open-source Software Development Environment for collaborative robotics research maintained by [Coarobo GK](https://coarobo.com/): `cobotta-ros1` on ROS 1 Noetic, and `cobotta-ros2` on ROS 2 Lyrical beside it, in simulation.
