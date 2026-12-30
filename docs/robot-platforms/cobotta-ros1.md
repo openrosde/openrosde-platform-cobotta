@@ -23,11 +23,11 @@ Clone this platform into `extensions/` of the core of OpenRoSDE, then switch to 
 
 ```shell
 git clone https://github.com/openrosde/openrosde-platform-cobotta.git extensions/openrosde-platform-cobotta
-bash ./SWITCH-ROBOT-PLATFORM.bash cobotta
+bash ./SWITCH-ROBOT-PLATFORM.bash cobotta-ros1
 ```
 
 > [!NOTE]
-> The switch creates the `.env.custom` file of the core with the Denso COBOTTA configuration of `env/cobotta.env`, then clones the Git submodules of every extension and applies their patches.
+> The switch creates the `.env.custom` file of the core with the Denso COBOTTA configuration of `env/cobotta-ros1.env`, then clones the Git submodules of every extension and applies their patches.
 
 ## 🌐 Network Configuration
 
@@ -42,7 +42,6 @@ Start the Denso COBOTTA Gazebo simulation using the `tmux` session of the platfo
 bash ./RUN-TMUX-SESSION.bash #[docker-project] default-gazebo
 ```
 
-The Terminator layout of earlier releases still opens with `bash ./RUN-TERMINATOR-TERMINAL.bash #[docker-project] default-gazebo`.
 
 Or start the launch files manually in the Docker container:
 
@@ -73,7 +72,6 @@ Start the Denso COBOTTA real robot using the `tmux` session of the platform:
 bash ./RUN-TMUX-SESSION.bash #[docker-project] default-realworld
 ```
 
-The Terminator layout of earlier releases still opens with `bash ./RUN-TERMINATOR-TERMINAL.bash #[docker-project] default-realworld`.
 
 Or start the launch files manually in the Docker container:
 
@@ -115,11 +113,11 @@ Load the `COBOTTA Example Behavior` behavior in the FlexBE App and press **Start
 This platform is distributed under the [Apache License 2.0](../../LICENSE), apart from the patches of `patches/`.
 Its Catkin workspace builds the driver of DENSO WAVE as a Git submodule, which the patches modify:
 
-| Component | Source | License |
-| --- | --- | --- |
-| `denso_cobotta_ros` | Git submodule from [https://github.com/DENSORobot/denso_cobotta_ros](https://github.com/DENSORobot/denso_cobotta_ros), branch `melodic-devel` | [GPL-2.0-or-later](https://spdx.org/licenses/GPL-2.0-or-later.html) (DENSO WAVE INCORPORATED) |
-| The four patches of `patches/ros/cobotta_catkin_ws/src/denso_cobotta_ros/` (this repository) | [https://github.com/openrosde/openrosde-platform-cobotta](https://github.com/openrosde/openrosde-platform-cobotta) | [GPL-2.0-or-later](../../LICENSES/GPL-2.0-or-later.txt), as modifications of `denso_cobotta_ros` |
-| `openrosde_cobotta_launch`, `openrosde_cobotta_behaviors` (this repository) | [https://github.com/openrosde/openrosde-platform-cobotta](https://github.com/openrosde/openrosde-platform-cobotta) | [Apache-2.0](../../LICENSE) (Coarobo GK) |
+| Component                                                                                     | Source                                                                                                                                        | License                                                                                          |
+| --------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| `denso_cobotta_ros`                                                                           | Git submodule from [https://github.com/DENSORobot/denso_cobotta_ros](https://github.com/DENSORobot/denso_cobotta_ros), branch `melodic-devel` | [GPL-2.0-or-later](https://spdx.org/licenses/GPL-2.0-or-later.html) (DENSO WAVE INCORPORATED)    |
+| The four patches of `patches/ros1/cobotta_catkin_ws/src/denso_cobotta_ros/` (this repository) | [https://github.com/openrosde/openrosde-platform-cobotta](https://github.com/openrosde/openrosde-platform-cobotta)                            | [GPL-2.0-or-later](../../LICENSES/GPL-2.0-or-later.txt), as modifications of `denso_cobotta_ros` |
+| `openrosde_cobotta_launch`, `openrosde_cobotta_behaviors` (this repository)                   | [https://github.com/openrosde/openrosde-platform-cobotta](https://github.com/openrosde/openrosde-platform-cobotta)                            | [Apache-2.0](../../LICENSE) (Coarobo GK)                                                         |
 
 > [!IMPORTANT]
 > The patches are licensed under GPL-2.0-or-later, like the files of `denso_cobotta_ros` that they modify, rather than under the Apache License 2.0 of the rest of this repository.

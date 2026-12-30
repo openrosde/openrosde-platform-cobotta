@@ -1,9 +1,9 @@
 #!/bin/bash
 
-# This script explains why the COBOTTA robot has no Chrony service to restart, as 'RESTART-CHRONY-SERVICE.bash' calls it when 'cobotta' is the active platform.
+# This script explains why the COBOTTA robot has no Chrony service to restart, as 'RESTART-CHRONY-SERVICE.bash' calls it when 'cobotta-ros1' is the active platform.
 # It runs with every 'OPENROSDE_*' variable exported by 'scripts/load-openrosde-env.bash'.
 #
-# Usage: bash ./scripts/cobotta/restart-chrony-service.bash
+# Usage: bash ./scripts/cobotta-ros1/restart-chrony-service.bash
 
 ################################################################################
 

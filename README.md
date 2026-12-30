@@ -12,9 +12,9 @@ It is an extension that OpenRoSDE finds by name once it is cloned into `extensio
 
 ## 🤖 Robot Platform
 
-| Platform  | Robot                                                                                   | ROS          | Documentation                                                      |
-| --------- | --------------------------------------------------------------------------------------- | ------------ | ------------------------------------------------------------------ |
-| `cobotta` | [Denso COBOTTA](https://www.denso-wave.com/en/robot/product/collaborative/cobotta.html) | ROS 1 Noetic | [docs/robot-platforms/cobotta.md](docs/robot-platforms/cobotta.md) |
+| Platform       | Robot                                                                                   | ROS          | Documentation                                                                |
+| -------------- | --------------------------------------------------------------------------------------- | ------------ | ---------------------------------------------------------------------------- |
+| `cobotta-ros1` | [Denso COBOTTA](https://www.denso-wave.com/en/robot/product/collaborative/cobotta.html) | ROS 1 Noetic | [docs/robot-platforms/cobotta-ros1.md](docs/robot-platforms/cobotta-ros1.md) |
 
 ## 🚀 Quick Start
 
@@ -34,7 +34,7 @@ It is an extension that OpenRoSDE finds by name once it is cloned into `extensio
 3. Switch to the platform, which also clones the Git submodules of every extension and applies their patches:
 
     ```shell
-    bash ./SWITCH-ROBOT-PLATFORM.bash cobotta
+    bash ./SWITCH-ROBOT-PLATFORM.bash cobotta-ros1
     ```
 
 4. Pull or build the Docker images, then run the container and build the Catkin workspaces:
@@ -58,15 +58,14 @@ Update the platform with `git -C extensions/openrosde-platform-cobotta pull`, th
 
 | Path                                        | Content                                                                                                                        |
 | ------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
-| `env/cobotta.env`                           | Default setup of the platform, which `bash ./SWITCH-ROBOT-PLATFORM.bash cobotta` copies to `.env.custom` of the core.          |
-| `docker/cobotta-devel/Dockerfile`           | Platform image `cobotta-devel`, built on the image `openrosde-base` of the core.                                               |
-| `docker/docker-compose-cobotta.yaml`        | Docker Compose overlay of the platform.                                                                                        |
-| `ros/cobotta_catkin_ws/`                    | Catkin workspace with `openrosde_cobotta_launch`, `openrosde_cobotta_behaviors`, and the Git submodule `denso_cobotta_ros`.    |
-| `tmux/cobotta.panes`                        | Panes of the `tmux` sessions of the platform.                                                                                  |
-| `terminator/cobotta.config`                 | Terminator layouts of the platform, until `tmux` replaces them.                                                                |
+| `env/cobotta-ros1.env`                      | Default setup of the platform, which `bash ./SWITCH-ROBOT-PLATFORM.bash cobotta-ros1` copies to `.env.custom` of the core.     |
+| `docker/cobotta-ros1-devel/Dockerfile`      | Platform image `cobotta-ros1-devel`, built on the image `openrosde-base-ros1` of the core.                                     |
+| `docker/docker-compose-cobotta-ros1.yaml`   | Docker Compose overlay of the platform.                                                                                        |
+| `ros1/cobotta_catkin_ws/`                   | Catkin workspace with `openrosde_cobotta_launch`, `openrosde_cobotta_behaviors`, and the Git submodule `denso_cobotta_ros`.    |
+| `tmux/cobotta-ros1.panes`                   | Panes of the `tmux` sessions of the platform.                                                                                  |
 | `patches/`                                  | Four patches of `denso_cobotta_ros`, licensed under GPL-2.0-or-later as modifications of its files.                            |
-| `scripts/cobotta/`                          | Script that `RESTART-CHRONY-SERVICE.bash` of the core calls, which explains that the COBOTTA has no Chrony service to restart. |
-| `docs/robot-platforms/cobotta.md`           | Documentation of the platform.                                                                                                 |
+| `scripts/cobotta-ros1/`                     | Script that `RESTART-CHRONY-SERVICE.bash` of the core calls, which explains that the COBOTTA has no Chrony service to restart. |
+| `docs/robot-platforms/cobotta-ros1.md`      | Documentation of the platform.                                                                                                 |
 | `.github/workflows/test-with-openrosde.yml` | Workflow that tests this platform with the core of OpenRoSDE, as [Continuous Integration](#-continuous-integration) describes. |
 | `.gitmodules`                               | Git submodule of the Catkin workspace, which `bash ./scripts/update-git-submodules.bash` of the core clones.                   |
 | `LICENSE`                                   | Text of the Apache License 2.0.                                                                                                |
@@ -77,26 +76,26 @@ The layout is the one of the core, which the [Extensions](https://github.com/ope
 
 ## 📖 Documentation
 
-| Document                                                                                         | Description                                                      |
-| ------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------- |
-| [Robot Platforms / COBOTTA](docs/robot-platforms/cobotta.md)                                     | Denso COBOTTA configuration, simulation, and operation           |
-| [`openrosde_cobotta_launch`](ros/cobotta_catkin_ws/src/openrosde_cobotta_launch/README.md)       | Launch files of the platform                                     |
-| [`openrosde_cobotta_behaviors`](ros/cobotta_catkin_ws/src/openrosde_cobotta_behaviors/README.md) | FlexBE behaviors of the platform                                 |
-| [Basic Usage](https://github.com/openrosde/openrosde/blob/dev/docs/basic-usage.md)               | Full setup guide of the core of OpenRoSDE                        |
-| [Extensions](https://github.com/openrosde/openrosde/blob/dev/docs/extensions.md)                 | How OpenRoSDE finds the files of a cloned extension and tests it |
+| Document                                                                                          | Description                                                      |
+| ------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------- |
+| [Robot Platforms / COBOTTA](docs/robot-platforms/cobotta-ros1.md)                                 | Denso COBOTTA configuration, simulation, and operation           |
+| [`openrosde_cobotta_launch`](ros1/cobotta_catkin_ws/src/openrosde_cobotta_launch/README.md)       | Launch files of the platform                                     |
+| [`openrosde_cobotta_behaviors`](ros1/cobotta_catkin_ws/src/openrosde_cobotta_behaviors/README.md) | FlexBE behaviors of the platform                                 |
+| [Basic Usage](https://github.com/openrosde/openrosde/blob/dev/docs/basic-usage.md)                | Full setup guide of the core of OpenRoSDE                        |
+| [Extensions](https://github.com/openrosde/openrosde/blob/dev/docs/extensions.md)                  | How OpenRoSDE finds the files of a cloned extension and tests it |
 
 ## 🧪 Continuous Integration
 
 `.github/workflows/test-with-openrosde.yml` runs on every push to `dev` or `main`, on every pull request, and by hand (`workflow_dispatch`).
 It calls the reusable workflow `extension.yml` of the core, `openrosde/openrosde/.github/workflows/extension.yml@dev` with `core-ref: dev`, which publishes nothing:
 
-- It checks out the core on `dev` and clones the public extensions that `gitlab-ci/extensions.repos` of the core pins.
+- It checks out the core on `dev` and clones the public extensions that `ci/extensions.repos` of the core pins.
 - It checks out the commit under test in place of the pinned clone of this platform, so that a pull request from a fork is tested too.
 - It tests only the setups that activate this platform, and builds the image of the platform locally on the published images of the core.
 - It builds the Catkin workspaces in that image, then checks every launch entry point of the panes in a container with no network.
 - It also checks that no script of the CI can move a robot, and that the meshes of the workspaces convert into valid GLB files.
 
-The CI of the core of OpenRoSDE tests this platform at the commit that `gitlab-ci/extensions.repos` of the core pins: it builds or reuses the image `ghcr.io/openrosde/cobotta-devel`, builds the Catkin workspaces in it, and checks every launch entry point of the panes.
+The CI of the core of OpenRoSDE tests this platform at the commit that `ci/extensions.repos` of the core pins: it builds or reuses the image `ghcr.io/openrosde/cobotta-ros1-devel`, builds the Catkin workspaces in it, and checks every launch entry point of the panes.
 It publishes the image as `dev` or `main` from those branches of the core, and under the tag of a release of the core, such as `v3.0.0`.
 
 This platform holds no `ci/check-in-container.bash` of its own.
@@ -144,13 +143,13 @@ See [`LICENSE`](LICENSE) for the license, and [`NOTICE`](NOTICE) for the MIT not
 ## 📜 Third-Party Software
 
 This repository holds no third-party code apart from the Git submodule that it pins, which it does not redistribute, and the patches that it applies to it.
-The image `cobotta-devel` and the Catkin workspace bring the third-party software below, each under its own license, as [`NOTICE`](NOTICE) records.
+The image `cobotta-ros1-devel` and the Catkin workspace bring the third-party software below, each under its own license, as [`NOTICE`](NOTICE) records.
 
-| Component                                                                        | Source                                                                                                       | License                                                                                       |
-| -------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------- |
-| `denso_cobotta_ros`                                                              | Git submodule from https://github.com/DENSORobot/denso_cobotta_ros, branch `melodic-devel`, commit `bb60e75` | [GPL-2.0-or-later](https://spdx.org/licenses/GPL-2.0-or-later.html) (DENSO WAVE INCORPORATED) |
-| The four patches of `patches/ros/cobotta_catkin_ws/src/denso_cobotta_ros/`       | This repository, as modifications of files of `denso_cobotta_ros`                                            | [GPL-2.0-or-later](LICENSES/GPL-2.0-or-later.txt)                                             |
-| ROS Noetic, Gazebo, FlexBE, and the other packages of the image `openrosde-base` | The core of OpenRoSDE, https://github.com/openrosde/openrosde                                                | Per upstream, such as BSD, Apache-2.0, or MIT                                                 |
+| Component                                                                             | Source                                                                                                       | License                                                                                       |
+| ------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------- |
+| `denso_cobotta_ros`                                                                   | Git submodule from https://github.com/DENSORobot/denso_cobotta_ros, branch `melodic-devel`, commit `bb60e75` | [GPL-2.0-or-later](https://spdx.org/licenses/GPL-2.0-or-later.html) (DENSO WAVE INCORPORATED) |
+| The four patches of `patches/ros1/cobotta_catkin_ws/src/denso_cobotta_ros/`           | This repository, as modifications of files of `denso_cobotta_ros`                                            | [GPL-2.0-or-later](LICENSES/GPL-2.0-or-later.txt)                                             |
+| ROS Noetic, Gazebo, FlexBE, and the other packages of the image `openrosde-base-ros1` | The core of OpenRoSDE, https://github.com/openrosde/openrosde                                                | Per upstream, such as BSD, Apache-2.0, or MIT                                                 |
 
 > [!IMPORTANT]
 > The driver `denso_cobotta_ros` is licensed under GPL-2.0-or-later, and so are the four patches of `patches/`, which modify its files.
