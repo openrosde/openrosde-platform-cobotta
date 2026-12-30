@@ -38,3 +38,5 @@ The four patches of `patches/ros1/cobotta_catkin_ws/src/denso_cobotta_ros/` modi
 - `0002-fix-gripper-pid-gain.patch`
 - `0003-fix-blender-mesh-materials.patch`
 - `0004-add-srdf-named-states.patch`
+
+This repository pins `denso_robot_ros2` of DENSO WAVE INCORPORATED, https://github.com/DENSORobot/denso_robot_ros2, as a Git submodule that it does not redistribute, whose packages `denso_robot_descriptions` and `denso_robot_moveit_config`, the only ones that the workspace builds, are licensed under the Apache License, Version 2.0, and the three patches of `patches/ros2/cobotta_colcon_ws/src/denso_robot_ros2/` modify files of these packages under the same license.

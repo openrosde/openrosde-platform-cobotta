@@ -120,7 +120,7 @@ Load the `COBOTTA Example Behavior` behavior in the FlexBE App and press **Start
 
 ## 📜 Third-Party Software and Licensing
 
-This platform is distributed under the [Apache License 2.0](../../LICENSE), apart from the patches of `patches/`.
+This platform is distributed under the [Apache License 2.0](../../LICENSE), apart from the patches of `patches/ros1/`.
 Its Catkin workspace builds the driver of DENSO WAVE as a Git submodule, which the patches modify:
 
 | Component                                                                                     | Source                                                                                                                                        | License                                                                                          |

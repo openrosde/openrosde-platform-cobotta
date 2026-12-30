@@ -4,15 +4,16 @@ Instructions for AI agents and people working on this repository, the platform o
 
 ## Repository Overview
 
-This repository is an extension that the core of OpenRoSDE finds once it is cloned into `extensions/openrosde-platform-cobotta/` of the core, where `bash ./SWITCH-ROBOT-PLATFORM.bash cobotta-ros1` selects it.
-It holds the robot as sold, with its public drivers, on ROS 1 Noetic, and nothing else.
+This repository is an extension that the core of OpenRoSDE finds once it is cloned into `extensions/openrosde-platform-cobotta/` of the core, where `bash ./SWITCH-ROBOT-PLATFORM.bash cobotta-ros1` or `cobotta-ros2` selects it.
+It holds the robot as sold, with its public drivers, on ROS 1 as `cobotta-ros1` and on ROS 2 as `cobotta-ros2`, and nothing else.
 
-- `env/cobotta-ros1.env`, `docker/cobotta-ros1-devel/Dockerfile`, and `docker/docker-compose-cobotta-ros1.yaml`: The variables, the image layer, and the overlay of the platform.
-- `ros1/cobotta_catkin_ws/src/`: The packages `openrosde_cobotta_launch` and `openrosde_cobotta_behaviors`, beside the submodule `denso_cobotta_ros`.
-- `patches/`: The four patches of the submodule, under GPL-2.0-or-later, whose text is in `LICENSES/`.
+- `env/`, `docker/`, and `tmux/`: The files of both platforms, named `cobotta-ros1` and `cobotta-ros2`.
+- `ros1/cobotta_catkin_ws/src/`: The ROS 1 packages `openrosde_cobotta_launch` and `openrosde_cobotta_behaviors`, beside the submodule `denso_cobotta_ros`.
+- `ros2/cobotta_colcon_ws/src/`: The ROS 2 packages `openrosde_cobotta_launch` and `openrosde_cobotta_behaviors`, beside the submodule `denso_robot_ros2`.
+- `patches/`: The four patches of the submodule on ROS 1, under GPL-2.0-or-later, whose text is in `LICENSES/`, and the three patches of the submodule on ROS 2, under Apache-2.0.
 - `scripts/cobotta-ros1/`: The script that `RESTART-CHRONY-SERVICE.bash` of the core calls, which says that this robot has no clock to synchronize.
-- `tmux/cobotta-ros1.panes`: The panes of the `tmux` sessions of the platform.
-- `docs/robot-platforms/cobotta-ros1.md`: The guide of the platform.
+- `docs/robot-platforms/`: The guide of each platform.
+- `ci/`: The check of the bringups on ROS 1, and that of the arm in Gazebo on ROS 2.
 
 <!-- shared-conventions:start -->
 
