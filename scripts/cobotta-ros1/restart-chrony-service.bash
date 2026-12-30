@@ -7,5 +7,5 @@
 
 ################################################################################
 
-# Explain why the COBOTTA has no clock to resync.
-echo "COBOTTA Chrony restart is not applicable. The COBOTTA connects over USB and has no integrated PC."
+# Explain why the COBOTTA has no other clock to resync.
+echo "COBOTTA Chrony restart is not applicable. OpenRoSDE drives the real robot from the computer inside the arm, whose clock is the one of the host machine."

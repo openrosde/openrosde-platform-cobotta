@@ -12,10 +12,14 @@ Platform-specific documentation for the [Denso COBOTTA](https://www.denso-wave.c
 
 The Denso COBOTTA platform consists of the following components:
 
-- **Robot:** Denso COBOTTA collaborative robot arm (6-DOF).
-- **Control computer:** The Ubuntu development machine, since the robot has no computer of its own.
+- **Robot:** Denso COBOTTA collaborative robot arm (6-DOF), in its OSS edition.
+- **Control computer:** The computer inside the arm, on which Ubuntu is installed.
 - **Gripper:** Parallel gripper (default), vacuum gripper, or none.
-- **Connection:** USB (via `denso_cobotta` kernel module driver).
+- **Connection:** `/dev/denso_cobotta`, the device of the `denso_cobotta` kernel module on the computer inside the arm.
+
+> [!IMPORTANT]
+> `denso_cobotta_ros` drives the OSS edition only, which is sold without an operating system, as its issue 5 explains: [https://github.com/DENSORobot/denso_cobotta_ros/issues/5](https://github.com/DENSORobot/denso_cobotta_ros/issues/5).
+> The standard edition needs `denso_robot_ros` instead, which this platform does not include: [https://github.com/DENSORobot/denso_robot_ros](https://github.com/DENSORobot/denso_robot_ros).
 
 ## ⚙️ Platform Configuration
 
@@ -31,7 +35,7 @@ bash ./SWITCH-ROBOT-PLATFORM.bash cobotta-ros1
 
 ## 🌐 Network Configuration
 
-The Denso COBOTTA connects to the Ubuntu development machine over USB via the `denso_cobotta` kernel module.
+For the real robot, OpenRoSDE runs on the computer inside the arm, where the driver reaches the robot via the `denso_cobotta` kernel module.
 No network configuration is required, as `OPENROSDE_ROBOT_HOSTNAME` is not applicable for this platform.
 
 ## 🚀 Gazebo Simulation
@@ -62,9 +66,13 @@ roslaunch openrosde_cobotta_launch cobotta_rviz_default.launch
 > The driver turns the motors on as soon as it starts, and MoveIt moves the arm that it finds, so keep a person by the emergency stop.
 
 > [!IMPORTANT]
+> Run the commands of this section on the computer inside the arm, since `/dev/denso_cobotta` exists on no other machine.
 > The `denso_cobotta` kernel module must be loaded on the host machine before starting the driver.
 > It is the "COBOTTA driver for Linux" that the [Getting Started](https://densorobot.github.io/docs/denso_cobotta_ros/getting_started-melodic.html) page of DENSO asks for, and OpenRoSDE does not install it.
-> Perform the CALSET (calibration set) procedure as described in the official documentation before running the robot for the first time.
+> Perform the CALSET (calibration set) procedure in the Docker container, as described in the [official documentation](https://densorobot.github.io/docs/denso_cobotta_ros/quickstart_on_moveit.html#calset), before running the robot for the first time.
+> The driver keeps the result in `/tmp/cobotta_parameters.yaml` of the container, so perform the CALSET again whenever the container has been removed, such as after a new build of the image or a switch of platform.
+> The bringup prints `Success to apply the CALSET data.` when it finds the result.
+> When it prints `Cannot read /tmp/cobotta_parameters.yaml.` instead, the joint angles are not corrected, so perform the CALSET before moving the arm.
 > The real robot bringup uses `gripper_type:=parallel` by default.
 > The parallel gripper driver is started automatically.
 

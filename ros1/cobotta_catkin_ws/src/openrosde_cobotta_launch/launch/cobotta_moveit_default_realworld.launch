@@ -9,7 +9,7 @@
   <arg name="gripper_type" default="parallel" />
 
   <!-- Load the robot description and MoveIt planning context. -->
-  <!-- Note: 'load_robot_description' is true because no other node has loaded the URDF yet. -->
+  <!-- Note: 'load_robot_description' is true, which loads the same URDF as 'cobotta_bringup_default_realworld.launch' for the same 'gripper_type'. -->
   <include file="$(find denso_cobotta_moveit_config)/launch/planning_context.launch">
     <arg name="load_robot_description" value="true" />
     <arg name="gripper_type" value="$(arg gripper_type)" />
