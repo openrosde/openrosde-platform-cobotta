@@ -4,14 +4,14 @@ Instructions for AI agents and people working on this repository, the platform o
 
 ## Repository Overview
 
-This repository is an extension that the core of OpenRoSDE finds once it is cloned into `extensions/openrosde-platform-cobotta/` of the core, where `bash ./SWITCH-ROBOT-PLATFORM.bash cobotta` selects it.
+This repository is an extension that the core of OpenRoSDE finds once it is cloned into `extensions/openrosde-platform-cobotta/` of the core, where `bash ./SWITCH-ROBOT-PLATFORM.bash cobotta-ros1` selects it.
 It holds the robot as sold, with its public drivers, on ROS 1 Noetic, and nothing else.
 
-- `env/cobotta.env`, `docker/cobotta-devel/Dockerfile`, and `docker/docker-compose-cobotta.yaml`: The variables, the image layer, and the overlay of the platform.
-- `ros/cobotta_catkin_ws/src/`: The packages `openrosde_cobotta_launch` and `openrosde_cobotta_behaviors`, beside the submodule `denso_cobotta_ros`.
+- `env/cobotta-ros1.env`, `docker/cobotta-ros1-devel/Dockerfile`, and `docker/docker-compose-cobotta-ros1.yaml`: The variables, the image layer, and the overlay of the platform.
+- `ros1/cobotta_catkin_ws/src/`: The packages `openrosde_cobotta_launch` and `openrosde_cobotta_behaviors`, beside the submodule `denso_cobotta_ros`.
 - `patches/`: The four patches of the submodule, under GPL-2.0-or-later, whose text is in `LICENSES/`.
-- `tmux/cobotta.panes` and `terminator/cobotta.config`: The panes of the terminal session, which stay the same in both files until Terminator leaves OpenRoSDE.
-- `docs/robot-platforms/cobotta.md`: The guide of the platform.
+- `tmux/cobotta-ros1.panes`: The panes of the `tmux` sessions of the platform.
+- `docs/robot-platforms/cobotta-ros1.md`: The guide of the platform.
 
 <!-- shared-conventions:start -->
 
@@ -106,4 +106,4 @@ Another section of this file can add to these rules or name an exception, and th
 
 - The workflow `test-with-openrosde.yml` tests every pull request with `dev` of the core on the setups that use this platform, and publishes nothing.
 - Build the images and the workspaces on the Ubuntu development machine, as the Quick Start of `README.md` describes, or leave the full build to the CI and say so.
-- The core tests the commit of this repository that its `gitlab-ci/extensions.repos` pins, so a merged change reaches the CI of the core only once a pull request of the core moves that pin.
+- The core tests the commit of this repository that its `ci/extensions.repos` pins, so a merged change reaches the CI of the core only once a pull request of the core moves that pin.
