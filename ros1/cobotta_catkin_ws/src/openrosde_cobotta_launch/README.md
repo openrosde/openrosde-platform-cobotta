@@ -27,9 +27,8 @@ roslaunch openrosde_cobotta_launch cobotta_rviz_default.launch
 To start the same Gazebo stack in the `tmux` session of the platform:
 
 ```shell
-bash ./RUN-TMUX-SESSION.bash #[docker-project] default-gazebo
+bash ./RUN-TMUX-SESSION.bash "${USER}" default-gazebo
 ```
-
 
 ## Real Robot
 
@@ -53,9 +52,8 @@ roslaunch openrosde_cobotta_launch cobotta_rviz_default.launch
 To start the same real robot stack in the `tmux` session of the platform:
 
 ```shell
-bash ./RUN-TMUX-SESSION.bash #[docker-project] default-realworld
+bash ./RUN-TMUX-SESSION.bash "${USER}" default-realworld
 ```
-
 
 ## Launch Files
 

@@ -13,7 +13,7 @@ Platform-specific documentation for the [Denso COBOTTA](https://www.denso-wave.c
 The Denso COBOTTA platform consists of the following components:
 
 - **Robot:** Denso COBOTTA collaborative robot arm (6-DOF).
-- **On-board computer:** External Ubuntu development machine running ROS.
+- **Control computer:** The Ubuntu development machine, since the robot has no computer of its own.
 - **Gripper:** Parallel gripper (default), vacuum gripper, or none.
 - **Connection:** USB (via `denso_cobotta` kernel module driver).
 
@@ -39,9 +39,8 @@ No network configuration is required, as `OPENROSDE_ROBOT_HOSTNAME` is not appli
 Start the Denso COBOTTA Gazebo simulation using the `tmux` session of the platform:
 
 ```shell
-bash ./RUN-TMUX-SESSION.bash #[docker-project] default-gazebo
+bash ./RUN-TMUX-SESSION.bash "${USER}" default-gazebo
 ```
-
 
 Or start the launch files manually in the Docker container:
 
@@ -55,7 +54,6 @@ roslaunch openrosde_cobotta_launch cobotta_rviz_default.launch
 > The Gazebo simulation uses `gripper_type:=parallel` by default.
 > The parallel gripper is displayed in Gazebo and RViz.
 > The gripper is visual-only in simulation, as the `cobotta/gripper_action` server that drives it is only available on the real robot.
-> The COBOTTA robot has an Atom CPU and is not capable of running Gazebo locally.
 > The simulation runs on the Ubuntu development machine.
 
 ## 🤖 Real Robot Operation
@@ -69,9 +67,8 @@ roslaunch openrosde_cobotta_launch cobotta_rviz_default.launch
 Start the Denso COBOTTA real robot using the `tmux` session of the platform:
 
 ```shell
-bash ./RUN-TMUX-SESSION.bash #[docker-project] default-realworld
+bash ./RUN-TMUX-SESSION.bash "${USER}" default-realworld
 ```
-
 
 Or start the launch files manually in the Docker container:
 
