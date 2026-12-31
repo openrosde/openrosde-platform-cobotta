@@ -24,4 +24,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/2.0.0/),
 
 - On ROS 1, the bringup of the real arm loads its robot description, without which the driver stopped (#4).
 
-[Unreleased]: https://github.com/openrosde/openrosde-platform-cobotta/commits/dev
+## [3.1.0] - 2026-12-31
+
+The first version of the COBOTTA in its own repository.
+It goes with the core 3.1 of OpenRoSDE.
+The bringup of the real arm stops for want of its robot description, which the next version corrects.
+
+### Added
+
+- The platform `cobotta` runs the DENSO COBOTTA on ROS 1 Noetic, with MoveIt and Gazebo.
+
+[Unreleased]: https://github.com/openrosde/openrosde-platform-cobotta/compare/v3.1.0...dev
+[3.1.0]: https://github.com/openrosde/openrosde-platform-cobotta/releases/tag/v3.1.0
