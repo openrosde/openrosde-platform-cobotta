@@ -33,8 +33,10 @@ Third-party software
 
 This repository pins `denso_cobotta_ros` of DENSO WAVE INCORPORATED, https://github.com/DENSORobot/denso_cobotta_ros, as a Git submodule that it does not redistribute, licensed under the GNU General Public License, version 2 or (at your option) any later version, Copyright (C) 2018-2019 DENSO WAVE INCORPORATED.
 
-The four patches of `patches/ros/cobotta_catkin_ws/src/denso_cobotta_ros/` modify files of `denso_cobotta_ros`, so they are licensed under the GNU General Public License, version 2 or (at your option) any later version, whose text is `LICENSES/GPL-2.0-or-later.txt`, rather than under the Apache License, Version 2.0:
+The four patches of `patches/ros1/cobotta_catkin_ws/src/denso_cobotta_ros/` modify files of `denso_cobotta_ros`, so they are licensed under the GNU General Public License, version 2 or (at your option) any later version, whose text is `LICENSES/GPL-2.0-or-later.txt`, rather than under the Apache License, Version 2.0:
 - `0001-fix-comments-collada.patch`
 - `0002-fix-gripper-pid-gain.patch`
 - `0003-fix-blender-mesh-materials.patch`
 - `0004-add-srdf-named-states.patch`
+
+This repository pins `denso_robot_ros2` of DENSO WAVE INCORPORATED, https://github.com/DENSORobot/denso_robot_ros2, as a Git submodule that it does not redistribute, whose packages `denso_robot_descriptions` and `denso_robot_moveit_config`, the only ones that the workspace builds, are licensed under the Apache License, Version 2.0, and the three patches of `patches/ros2/cobotta_colcon_ws/src/denso_robot_ros2/` modify files of these packages under the same license.

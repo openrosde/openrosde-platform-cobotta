@@ -1,0 +1,27 @@
+# Changelog
+
+All notable changes to this project are documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/2.0.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [Unreleased]
+
+### Added
+
+- The platform `cobotta-ros2` runs the COBOTTA on ROS 2 Lyrical in simulation, with Gazebo and MoveIt, from the packages that DENSO publishes, and stays experimental, since no real arm has run it (#4).
+
+### Changed
+
+- **Breaking:** The platform on ROS 1 is now `cobotta-ros1`, and its workspace moves from `ros/` to `ros1/` (#4).
+  Migration: update the core and this repository together, then run `bash ./SWITCH-ROBOT-PLATFORM.bash cobotta-ros1`, while the core still accepts the old name `cobotta` with a warning.
+- Every command that moves the real arm has a warning beside it, and `README.md` says what has run on real hardware so far (#4).
+
+### Removed
+
+- **Breaking:** The Terminator layouts are gone, since `RUN-TMUX-SESSION.bash` opens the same terminals (#4).
+
+### Fixed
+
+- On ROS 1, the bringup of the real arm loads its robot description, without which the driver stopped (#4).
+
+[Unreleased]: https://github.com/openrosde/openrosde-platform-cobotta/commits/dev

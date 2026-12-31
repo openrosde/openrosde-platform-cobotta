@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<launch>
+
+  <!-- OpenRoSDE-specific: the COBOTTA on ROS 2 in Gazebo without a window, with MoveIt, which 'ci/check-ros2-arm.bash' starts in a container without network, for the CI only. -->
+  <include file="$(find-pkg-share openrosde_cobotta_launch)/launch/cobotta_bringup_default_gazebo.launch.xml">
+    <arg name="gui" value="false" />
+  </include>
+
+  <!-- Start MoveIt, as the panes of the platform do. -->
+  <include file="$(find-pkg-share openrosde_cobotta_launch)/launch/cobotta_moveit_default_gazebo.launch.xml" />
+
+</launch>
