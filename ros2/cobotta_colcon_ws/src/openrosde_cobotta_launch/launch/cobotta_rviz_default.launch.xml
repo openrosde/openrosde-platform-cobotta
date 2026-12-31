@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<launch>
+
+  <!-- https://github.com/DENSORobot/denso_robot_ros2/tree/humble -->
+  <!-- Upstream default: $(find-pkg-share denso_robot_moveit_config)/rviz/view_robot.rviz -->
+
+  <!-- Keep these nodes on this machine, even in a shell that joins the ROS of another one, since the driver of DENSO WAVE for a real COBOTTA listens to the same names. -->
+  <set_env name="ROS_AUTOMATIC_DISCOVERY_RANGE" value="LOCALHOST" />
+  <unset_env name="ROS_STATIC_PEERS" />
+
+  <!-- Follow the clock of the simulation, the only COBOTTA of this platform. -->
+  <arg name="use_sim_time" default="true" />
+
+  <arg name="rviz_config" default="$(find-pkg-share denso_robot_moveit_config)/rviz/view_robot.rviz" />
+
+  <!-- Display RViz with the layout of DENSO WAVE to monitor the Denso COBOTTA robot, and stop the launch file when it closes. -->
+  <!-- It loads the robot description, the SRDF, the kinematics, and the joint limits itself, so that its MoveIt plugin works whenever the bringup and 'move_group' start. -->
+  <node pkg="rviz2" exec="rviz2" name="rviz" on_exit="shutdown" args="-d $(var rviz_config)">
+    <param name="robot_description" value="$(command 'xacro $(find-pkg-share denso_robot_descriptions)/urdf/denso_robot.urdf.xacro model:=cobotta sim:=true')" type="str" />
+    <param name="robot_description_semantic" value="$(command 'xacro $(find-pkg-share denso_robot_moveit_config)/srdf/denso_robot.srdf.xacro model:=cobotta')" type="str" />
+    <param from="$(find-pkg-share openrosde_cobotta_launch)/config/moveit/cobotta_kinematics.yaml" />
+    <param from="$(find-pkg-share openrosde_cobotta_launch)/config/moveit/cobotta_joint_limits.yaml" />
+    <param name="use_sim_time" value="$(var use_sim_time)" />
+    <remap from="move_action" to="move_group" />
+  </node>
+
+  <!-- Maximize the RViz window after it opens. -->
+  <executable cmd="$(find-pkg-prefix openrosde_launch)/lib/openrosde_launch/maximize-app-window.bash RViz" />
+
+</launch>

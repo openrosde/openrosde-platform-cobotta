@@ -1,0 +1,8 @@
+# Panes of the Denso COBOTTA platform on ROS 2 for 'RUN-TMUX-SESSION.bash', in the window 'robot' of the session.
+# Each line reads '<layouts> <window> <launch-file> [<arg:=value> ...]', where '<layouts>' is '*' or a comma-separated list such as 'default-gazebo,default-realworld'.
+# The panes of the core on ROS 2, such as the rqt suite and 'rosbridge', come from 'tmux/openrosde-ros2.panes' of the core.
+# The platform simulates the robot only, since the driver of DENSO WAVE for ROS 2 does not support the COBOTTA OSS type.
+
+default-gazebo     robot  cobotta_bringup_default_gazebo.launch.xml
+default-gazebo     robot  cobotta_rviz_default.launch.xml
+default-gazebo     robot  cobotta_moveit_default_gazebo.launch.xml

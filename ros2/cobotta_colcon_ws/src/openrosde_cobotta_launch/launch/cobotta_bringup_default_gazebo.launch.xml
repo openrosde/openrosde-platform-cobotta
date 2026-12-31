@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<launch>
+
+  <!-- https://github.com/DENSORobot/denso_robot_ros2/tree/humble -->
+  <!-- Upstream default: $(find-pkg-share denso_robot_bringup)/launch/denso_robot_bringup.launch.py -->
+
+  <!-- Start the nodes one by one, since the upstream launch file starts Gazebo Classic, which ROS 2 Lyrical no longer has, together with MoveIt and RViz. -->
+
+  <!-- Keep these nodes on this machine, even in a shell that joins the ROS of another one, since the driver of DENSO WAVE for a real COBOTTA listens to the same names. -->
+  <set_env name="ROS_AUTOMATIC_DISCOVERY_RANGE" value="LOCALHOST" />
+  <unset_env name="ROS_STATIC_PEERS" />
+
+  <!-- Gazebo simulation arguments. -->
+  <arg name="gui" default="$(eval '\'$(env DISPLAY none)\' not in (\'\', \'none\')')" description="Open the window of Gazebo, or else run its server alone, as on a machine without a screen" />
+  <arg name="gazebo_world" default="empty.sdf" />
+
+  <!-- Let Gazebo find the 'package://' meshes of the robot. -->
+  <append_env name="GZ_SIM_RESOURCE_PATH" value="$(find-pkg-share denso_robot_descriptions)/.." />
+
+  <!-- Start Gazebo, with its window or without one. -->
+  <let name="gazebo_options" value="" if="$(var gui)" />
+  <let name="gazebo_options" value="-s --headless-rendering " unless="$(var gui)" />
+  <include file="$(find-pkg-share ros_gz_sim)/launch/gz_sim.launch.py">
+    <arg name="gz_args" value="-r $(var gazebo_options)$(var gazebo_world)" />
+    <arg name="on_exit_shutdown" value="true" />
+  </include>
+
+  <!-- Bridge the clock of the simulation, which every node below reads. -->
+  <node pkg="ros_gz_bridge" exec="parameter_bridge" name="gazebo_bridge" args="/clock@rosgraph_msgs/msg/Clock[gz.msgs.Clock" />
+
+  <!-- Publish the robot description and the transforms of the robot. -->
+  <node pkg="robot_state_publisher" exec="robot_state_publisher" name="robot_state_publisher">
+    <param name="robot_description" value="$(command 'xacro $(find-pkg-share denso_robot_descriptions)/urdf/denso_robot.urdf.xacro model:=cobotta sim:=true')" type="str" />
+    <param name="use_sim_time" value="true" />
+  </node>
+
+  <!-- Spawn the robot in the world, then start the controllers that its description loads in Gazebo. -->
+  <node pkg="ros_gz_sim" exec="create" name="spawn_robot" args="-topic /robot_description -name cobotta" />
+  <node pkg="controller_manager" exec="spawner" name="spawner_controllers" args="denso_joint_state_broadcaster denso_joint_trajectory_controller --controller-manager-timeout 120 --param-file $(find-pkg-share denso_robot_moveit_config)/robots/cobotta/config/denso_robot_controllers.yaml">
+    <param name="use_sim_time" value="true" />
+  </node>
+
+  <!-- Maximize the Gazebo window after it opens. -->
+  <executable cmd="$(find-pkg-prefix openrosde_launch)/lib/openrosde_launch/maximize-app-window.bash Gazebo" if="$(var gui)" />
+
+</launch>
