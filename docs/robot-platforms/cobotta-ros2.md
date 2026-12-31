@@ -3,7 +3,7 @@
 Platform-specific documentation for the [Denso COBOTTA](https://www.denso-wave.com/en/robot/product/collaborative/cobotta.html) on ROS 2 Lyrical Luth within OpenRoSDE, beside the platform `cobotta-ros1` of the same robot on ROS 1 Noetic, which [cobotta-ros1.md](cobotta-ros1.md) describes.
 
 > [!WARNING]
-> **On ROS 2, this platform has run in Gazebo only, and never on a real COBOTTA, since its maintainers have no access to one.**
+> **On ROS 2, this platform is experimental: it has run in Gazebo only, and never on a real COBOTTA, since its maintainers have no access to one.**
 > It holds no driver of the real robot, and its launch files keep their nodes on this machine.
 > DENSO WAVE provides no ROS 2 driver for the COBOTTA of the OSS type, which `cobotta-ros1` drives.
 
