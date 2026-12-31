@@ -6,6 +6,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/2.0.0/),
 
 ## [Unreleased]
 
+## [4.0.0-beta.1] - 2026-12-31
+
+Version 4 of the COBOTTA adds its simulation on ROS 2 beside ROS 1.
+It goes with the core 4.0 of OpenRoSDE.
+It is a beta, since this version has never run on a real COBOTTA, so keep a person beside the robot, with its emergency stop at hand, for its first motions.
+On ROS 2 it is experimental, and has run in simulation only.
+
 ### Added
 
 - The platform `cobotta-ros2` runs the COBOTTA on ROS 2 Lyrical in simulation, with Gazebo and MoveIt, from the packages that DENSO publishes, and stays experimental, since no real arm has run it (#4).
@@ -34,5 +41,6 @@ The bringup of the real arm stops for want of its robot description, which the n
 
 - The platform `cobotta` runs the DENSO COBOTTA on ROS 1 Noetic, with MoveIt and Gazebo.
 
-[Unreleased]: https://github.com/openrosde/openrosde-platform-cobotta/compare/v3.1.0...dev
+[Unreleased]: https://github.com/openrosde/openrosde-platform-cobotta/compare/v4.0.0-beta.1...dev
+[4.0.0-beta.1]: https://github.com/openrosde/openrosde-platform-cobotta/compare/v3.1.0...v4.0.0-beta.1
 [3.1.0]: https://github.com/openrosde/openrosde-platform-cobotta/releases/tag/v3.1.0
